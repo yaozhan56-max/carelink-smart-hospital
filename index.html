@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLink | Smart Hospital</title>
+<style>
+:root{--navy:#15324b;--blue:#2878a8;--mint:#dff3ef;--pale:#f4f8fb;--ink:#203447;--muted:#6d8090;--line:#e3ebf0;--white:#fff;--shadow:0 12px 34px rgba(25,57,78,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans KR",sans-serif;background:#f6f9fb;color:var(--ink)}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:21px}.logo-mark{width:35px;height:35px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;font-size:22px}
+nav{display:flex;gap:27px}nav a{color:#526779;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--blue)}
+.user{border:1px solid var(--line);border-radius:22px;padding:9px 15px;font-size:13px;color:var(--navy);background:#fff}
+main{max-width:1160px;margin:34px auto;padding:0 22px}
+.hero{background:linear-gradient(115deg,#15324b,#2878a8);border-radius:25px;padding:38px 42px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;letter-spacing:1.8px;color:#bfe7e5;font-weight:700}.hero h1{font-size:34px;line-height:1.25;margin:12px 0}.hero p{color:#d8e8f1;line-height:1.8;margin:0;max-width:590px;font-size:15px}.hero-art{width:180px;height:180px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:88px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:32px 0 16px}.section-title h2{margin:0;color:var(--navy);font-size:21px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px rgba(25,57,78,.035)}.metric{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:23px;color:var(--navy);margin:10px 0 4px}.metric small{color:#3b927e}
+.content{display:grid;grid-template-columns:1.25fr .75fr;gap:17px;margin-top:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.panel h3{font-size:17px;margin:0 0 17px;color:var(--navy)}
+.appointment{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);gap:12px}.appointment:first-of-type{border-top:0}.doctor{display:flex;align-items:center;gap:12px}.avatar{width:43px;height:43px;border-radius:14px;background:#e7f2f8;display:grid;place-items:center;font-size:22px}.doctor b{display:block;font-size:14px}.doctor span{font-size:12px;color:var(--muted);display:block;margin-top:4px}.status{font-size:11px;padding:6px 9px;border-radius:20px;background:#e6f5ef;color:#287d68;white-space:nowrap}
+.info{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.info:first-of-type{border-top:0}.info-icon{width:35px;height:35px;border-radius:11px;background:#edf5f8;display:grid;place-items:center}.info b{font-size:13px}.info p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.action{border:1px solid var(--line);background:#fff;border-radius:17px;padding:18px;text-align:left;cursor:pointer;color:var(--ink);transition:.2s}.action:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b9d8e8}.action .ico{font-size:25px}.action b{display:block;margin:10px 0 5px;font-size:14px}.action span{font-size:12px;color:var(--muted)}
+button.primary{background:#fff;border:0;color:var(--navy);border-radius:24px;padding:12px 19px;font-weight:700;cursor:pointer;margin-top:20px}
+footer{text-align:center;color:#91a0ab;font-size:11px;padding:35px 15px 25px}
+.modal-bg{position:fixed;inset:0;background:rgba(12,32,48,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal{background:#fff;border-radius:20px;padding:25px;max-width:420px;width:100%;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px;color:var(--navy)}.modal p{font-size:13px;line-height:1.7;color:var(--muted)}.modal input,.modal select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font:inherit}.modal .buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.modal button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer}.cancel{background:#edf2f5}.confirm{background:var(--blue);color:#fff}
+@media(max-width:800px){nav{display:none}.hero{padding:28px;}.hero h1{font-size:27px}.hero-art{width:110px;height:110px;font-size:55px}.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.hero-art{display:none}.grid{gap:9px}.card{padding:15px}.actions{grid-template-columns:1fr}.section-title{align-items:start;flex-direction:column;gap:5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-mark">✚</div>CareLink <span style="font-weight:400;color:#7890a1;font-size:12px">SMART HOSPITAL</span></div>
+  <nav><a href="#overview">서비스 홈</a><a href="#records">의료정보</a><a href="#health">건강관리</a></nav>
+  <div class="user">환자 서비스 데모 ▾</div>
+</header>
+<main>
+  <section class="hero" id="overview">
+    <div><div class="eyebrow">PATIENT-CENTERED DIGITAL CARE</div>
+      <h1>병원 정보부터 건강관리까지,<br>한 곳에서 편리하게</h1>
+      <p>CareLink는 환자의 진료 정보와 건강 기록을 연결해 병원 이용 과정을 더 쉽게 이해하고 관리할 수 있도록 돕는 스마트 병원 서비스 프로토타입입니다.</p>
+      <button class="primary" onclick="openModal('예약 상담 요청','원하는 진료 분야와 연락 가능한 시간을 입력해 주세요.')">서비스 이용 안내 받기 →</button>
+    </div><div class="hero-art">🏥</div>
+  </section>
+
+  <div class="section-title"><div><h2>나의 건강 요약</h2><p>개인 의료정보를 한눈에 확인하세요.</p></div><span style="font-size:12px;color:#8193a0">데모 화면 · 예시 데이터</span></div>
+  <section class="grid" id="health">
+    <div class="card metric">최근 진료 기록<strong>03건</strong><small>최근 6개월 기준</small></div>
+    <div class="card metric">검사 결과<strong>확인 가능</strong><small>새로운 결과 1건</small></div>
+    <div class="card metric">건강관리 항목<strong>04개</strong><small>관리 항목 확인</small></div>
+    <div class="card metric">다음 일정<strong>12.18</strong><small>예정된 진료 일정</small></div>
+  </section>
+
+  <section class="content" id="records">
+    <div class="panel">
+      <h3>최근 의료정보</h3>
+      <div class="appointment"><div class="doctor"><div class="avatar">🩺</div><div><b>내과 진료 기록</b><span>2026.12.02 · 진료 기록 요약</span></div></div><span class="status">확인 가능</span></div>
+      <div class="appointment"><div class="doctor"><div class="avatar">🧪</div><div><b>혈액 검사 결과</b><span>2026.11.28 · 검사 결과 안내</span></div></div><span class="status">새 결과</span></div>
+      <div class="appointment"><div class="doctor"><div class="avatar">📋</div><div><b>건강검진 기록</b><span>2026.10.15 · 건강검진 요약</span></div></div><span class="status">보관 중</span></div>
+    </div>
+    <div class="panel">
+      <h3>건강 정보 안내</h3>
+      <div class="info"><div class="info-icon">💡</div><div><b>검사 결과 확인하기</b><p>검사 항목과 결과에 대한 설명을 확인할 수 있습니다.</p></div></div>
+      <div class="info"><div class="info-icon">🔔</div><div><b>진료 일정 알림</b><p>예정된 일정과 변경 사항을 확인할 수 있습니다.</p></div></div>
+      <div class="info"><div class="info-icon">🔒</div><div><b>개인정보 보호</b><p>의료정보는 안전한 관리가 중요합니다.</p></div></div>
+    </div>
+  </section>
+
+  <div class="section-title"><div><h2>주요 서비스</h2><p>필요한 기능을 선택해 확인해 보세요.</p></div></div>
+  <section class="actions">
+    <button class="action" onclick="openModal('의료정보 통합 관리','진료 기록, 검사 결과 및 건강정보를 한 화면에서 확인하는 기능입니다.')"><div class="ico">🗂️</div><b>의료정보 통합 관리</b><span>진료 이력과 검사 결과 확인</span></button>
+    <button class="action" onclick="openModal('건강정보 분석','건강정보의 변화와 개인별 관리 정보를 확인하는 기능입니다.')"><div class="ico">📈</div><b>건강정보 분석</b><span>건강 변화와 개인별 정보 확인</span></button>
+    <button class="action" onclick="openModal('사후 건강관리','진료 후 관리 기록과 건강 콘텐츠를 확인하는 기능입니다.')"><div class="ico">🌿</div><b>사후 건강관리</b><span>건강관리 기록과 안내 확인</span></button>
+  </section>
+  <footer>CareLink Smart Hospital Prototype · 본 화면은 수업 프로젝트용 시연 페이지이며 실제 의료정보를 제공하거나 진단하지 않습니다.</footer>
+</main>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle"></h3><p id="modalText"></p><input id="demoInput" placeholder="내용을 입력해 보세요"><select id="demoSelect"><option>일반 문의</option><option>의료정보 관련</option><option>건강관리 관련</option></select><div class="buttons"><button class="cancel" onclick="closeModal()">닫기</button><button class="confirm" onclick="submitDemo()">확인</button></div></div></div>
+<script>
+function openModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modalBg').style.display='flex'}
+function closeModal(){document.getElementById('modalBg').style.display='none'}
+function submitDemo(){alert('데모 기능입니다. 실제 신청이나 의료정보 전송은 이루어지지 않습니다.');closeModal()}
+</script>
+</body></html>
